@@ -1,0 +1,141 @@
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Bodoni Moda", serif;
+  --font-sans: "Manrope", sans-serif;
+
+  --color-primary: #ded8d7;
+  --color-background: #050505;
+  --color-on-surface: #e3e2e7;
+  --color-secondary: #c8c6c5;
+
+  --letter-spacing-luxury: 0.25em;
+  --letter-spacing-luxury-lg: 0.5em;
+
+  --spacing-section-gap: 200px;
+  /* Increased for Apple-like breathing room */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #050505;
+  color: #e3e2e7;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+
+.hero-gradient {
+  background: radial-gradient(circle at center, rgba(212, 175, 55, 0.06) 0%, rgba(5, 5, 5, 0) 80%);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(40px);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  will-change: transform, opacity;
+}
+
+.underline-animate {
+  position: relative;
+}
+
+.underline-animate::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 1px;
+  bottom: -4px;
+  left: 0;
+  background-color: #ded8d7;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.underline-animate:hover::after {
+  width: 100%;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.4);
+  border-radius: 999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.7);
+}
+
+/* Optimized Apple-style smooth reveal */
+@keyframes reveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slowZoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.05);
+  }
+}
+
+.animate-reveal {
+  animation: reveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-slowZoom {
+  animation: slowZoom 20s linear infinite alternate;
+  will-change: transform;
+}
+
+/* Staggered children */
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+
+.stagger-2 {
+  animation-delay: 0.25s;
+}
+
+.stagger-3 {
+  animation-delay: 0.4s;
+}
+
+.stagger-4 {
+  animation-delay: 0.55s;
+}
+
+.stagger-5 {
+  animation-delay: 0.7s;
+}
+
+.section-padding {
+  padding-left: 8vw;
+  padding-right: 8vw;
+}
