@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import img1 from "../assets/images/featured1.jpg";
 import img2 from "../assets/images/featured2.jpg";
-import video from "../assets/video.mp4"
+import video from "../assets/videohero.mp4"
 
 const Featured = () => {
   return (
@@ -50,11 +50,11 @@ const Featured = () => {
             />
 
             {/* OVERLAY */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+            <div className="absolute inset-0 " />
           </div>
 
               {/* OVERLAY */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+              <div className="absolute inset-0 " />
             </div>
 
             {/* PREMIUM INFO CARDS */}

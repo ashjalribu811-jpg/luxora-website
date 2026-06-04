@@ -45,7 +45,7 @@ const Testimonials = () => {
             </div>
 
             {/* QUOTE */}
-            <blockquote className="text-xl md:text-3xl font-light italic leading-[1.5] text-white/90 mb-10 max-w-3xl">
+            <blockquote className="text-xl md:text-2xl font-light italic leading-[1.5] text-white/90 mb-10 max-w-3xl">
 
               “A Luxora is more than a watch — it is an
               heirloom that marks the milestones of a

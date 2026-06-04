@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Heart } from "lucide-react";
 import { kidsProducts } from "../data/products";
+import Footer from "../components/Footer";
+import kidsHero from "../assets/kids watches/kids.png";
 
 import kids1 from "../assets/kids watches/kid1.jpg";
 import kids2 from "../assets/kids watches/kid2.jpg";
@@ -40,23 +42,67 @@ export default function Kids({ addToWishlist }) {
 
   return (
 
-    <div className="pt-40 px-6 lg:px-16 pb-20 bg-black min-h-screen">
+    <div className="bg-black min-h-screen text-white">
 
-      {/* TITLE */}
-      <div className="mb-14">
+      {/* HERO SECTION */}
+      <section
+        className="relative h-[100vh] w-full bg-[#D4AF37] bg-contain bg-center md:bg-right bg-no-repeat flex items-center overflow-hidden"
+        style={{
+          backgroundImage: `url(${kidsHero})`,
+        }}
+      >
 
-        <p className="text-[#D4AF37] uppercase tracking-[0.4em] text-xs mb-3">
-          Luxora Collection
-        </p>
+        {/* HERO CONTENT */}
+        <div className="relative z-10 px-6 lg:px-16 max-w-2xl">
 
-        <h1 className="text-white text-5xl lg:text-6xl font-serif">
-          Kids Collection
-        </h1>
+          <p className="text-[white] uppercase tracking-[0.5em] text-xs mb-5 font-semibold">
+            Luxora Collection
+          </p>
+
+          <h1 className="text-5xl md:text-7xl font-serif leading-tight mb-6 text-black">
+            Kids Collection
+          </h1>
+
+          <p className="text-black/70 text-lg max-w-xl leading-relaxed mb-10 font-medium">
+            Discover playful yet premium luxury watches crafted for adventure,
+            learning, and vibrant style.
+          </p>
+        </div>
+          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-60 z-20">
+
+        <div className="w-px h-12 bg-black/60 animate-pulse" />
+
+        <span className="text-[9px] uppercase tracking-[0.45em] text-black/60">
+          Scroll
+        </span>
 
       </div>
 
-      {/* PRODUCTS */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      </section>
+
+      {/* PRODUCTS SECTION */}
+      <section className="px-6 lg:px-16 py-24">
+
+        {/* SECTION TITLE */}
+        <div className="mb-16 text-center">
+
+          <p className="text-[#D4AF37] uppercase tracking-[0.4em] text-xs mb-4">
+            Premium Watches
+          </p>
+
+          <h2 className="text-4xl lg:text-5xl font-serif text-white mb-4">
+            Curated Luxury Timepieces
+          </h2>
+
+          <p className="text-white/50 max-w-2xl mx-auto">
+            Explore our handpicked luxury collection designed
+            for active kids with a sense of wonder.
+          </p>
+
+        </div>
+
+        {/* PRODUCTS GRID */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
 
         {products.map((product) => (
 
@@ -111,9 +157,9 @@ export default function Kids({ addToWishlist }) {
                 onClick={() =>
                   handleAddToCart(product)
                 }
-                className="w-full h-12 rounded-full bg-[#ded8d7] text-black text-[11px] uppercase tracking-[0.25em] font-semibold hover:bg-white transition-all duration-300"
+                className="w-full h-12 rounded-full bg-[#D4AF37]  text-black text-[11px] uppercase tracking-[0.25em] font-semibold hover:bg-white transition-all duration-300"
               >
-                Add To Cart
+                View product
               </button>
 
             </div>
@@ -123,6 +169,8 @@ export default function Kids({ addToWishlist }) {
         ))}
 
       </div>
+
+      </section>
 
       {showWishlistAdded && (
         <div className="fixed inset-0 z-[50] flex items-center justify-center bg-black/70 px-6 py-10">
@@ -140,6 +188,7 @@ export default function Kids({ addToWishlist }) {
         </div>
       )}
 
+      <Footer />
     </div>
 
   );

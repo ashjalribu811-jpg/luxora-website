@@ -31,6 +31,7 @@ const Login = ({ onSwitchToRegister, onSuccess }) => {
         if (!res.ok) throw new Error(data.message);
 
         localStorage.setItem("user", JSON.stringify(data));
+        window.dispatchEvent(new Event("authChange"));
         onSuccess?.("Google login successful");
       } catch (err) {
         alert(err.message);
@@ -58,6 +59,7 @@ const Login = ({ onSwitchToRegister, onSuccess }) => {
       if (!res.ok) throw new Error(data.message);
 
       localStorage.setItem("user", JSON.stringify(data));
+      window.dispatchEvent(new Event("authChange"));
       onSuccess?.("Login successful");
     } catch (err) {
       alert(err.message);

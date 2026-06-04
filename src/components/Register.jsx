@@ -87,6 +87,7 @@ const Register = ({ onSwitchToLogin, onSuccess }) => {
       if (!res.ok) throw new Error(result.message);
 
       localStorage.setItem("user", JSON.stringify(result));
+      window.dispatchEvent(new Event("authChange"));
       onSuccess?.("Account created");
     } catch (err) {
       alert(err.message);

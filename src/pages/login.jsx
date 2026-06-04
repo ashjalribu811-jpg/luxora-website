@@ -65,6 +65,7 @@ const Login = () => {
           "user",
           JSON.stringify(result)
         );
+        window.dispatchEvent(new Event("authChange"));
 
         // SHOW SUCCESS MODAL
         setShowSuccess(true);
@@ -118,6 +119,7 @@ const Login = () => {
         "user",
         JSON.stringify(result)
       );
+      window.dispatchEvent(new Event("authChange"));
 
       // SHOW SUCCESS MODAL
       setShowSuccess(true);

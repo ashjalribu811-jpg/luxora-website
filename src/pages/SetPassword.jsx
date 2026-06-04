@@ -110,6 +110,7 @@ const SetPassword = () => {
         "user",
         JSON.stringify(data)
       );
+      window.dispatchEvent(new Event("authChange"));
 
       // SHOW SUCCESS MODAL
       setShowSuccess(true);

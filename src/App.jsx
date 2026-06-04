@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-
 import {
-  BrowserRouter,
   Routes,
   Route,
+  Navigate,
+  useLocation,
 } from "react-router-dom";
 
 import { GoogleOAuthProvider } from "@react-oauth/google";
@@ -32,7 +32,10 @@ import VerifyEmail from "./pages/verifyEmail";
 import SetPassword from "./pages/SetPassword";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import Checkout from "./pages/Checkout";
 
+import AdminLogin from "./pages/admin/AdminLogin";
+import Dashboard from "./pages/admin/Dashboard";
 
 const HomePage = () => (
   <>
@@ -45,19 +48,28 @@ const HomePage = () => (
   </>
 );
 
+function ProtectedAdmin({ children }) {
+  const admin = localStorage.getItem("admin");
+  const adminToken = localStorage.getItem("adminToken");
+
+  if (!admin && !adminToken) {
+    return <Navigate to="/admin/login" replace />;
+  }
+
+  return children;
+}
+
 export default function App() {
-  const [loading, setLoading] =
-    useState(true);
+  const [loading, setLoading] = useState(true);
+  const [wishlistItems, setWishlistItems] = useState([]);
+  const [cartItems, setCartItems] = useState([]);
 
-  const [
-    wishlistItems,
-    setWishlistItems,
-  ] = useState([]);
+  const location = useLocation();
 
-  const [cartItems, setCartItems] =
-    useState([]);
+  const isAdminPage =
+    location.pathname === "/dashboard" ||
+    location.pathname.startsWith("/admin");
 
-  // LOADER
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
@@ -66,23 +78,13 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  // ========================
-  // WISHLIST
-  // ========================
-
   const addToWishlist = (item) => {
     if (!item) return;
 
-    const key =
-      item.id ?? item.name;
+    const key = item._id ?? item.id ?? item.name;
 
     setWishlistItems((prev) => {
-      if (
-        prev.some(
-          (i) =>
-            (i.id ?? i.name) === key
-        )
-      ) {
+      if (prev.some((i) => (i._id ?? i.id ?? i.name) === key)) {
         return prev;
       }
 
@@ -90,184 +92,94 @@ export default function App() {
     });
   };
 
-  const removeFromWishlist = (
-    key
-  ) => {
+  const removeFromWishlist = (key) => {
     setWishlistItems((prev) =>
-      prev.filter(
-        (i) =>
-          (i.id ?? i.name) !== key
-      )
+      prev.filter((i) => (i._id ?? i.id ?? i.name) !== key)
     );
   };
-
-  // ========================
-  // CART
-  // ========================
 
   const addToCart = (item) => {
     if (!item) return;
-
-    setCartItems((prev) => [
-      ...prev,
-      item,
-    ]);
+    setCartItems((prev) => [...prev, item]);
   };
 
-  const removeFromCart = (
-    index
-  ) => {
-    setCartItems((prev) =>
-      prev.filter((_, i) => i !== index)
-    );
+  const removeFromCart = (index) => {
+    setCartItems((prev) => prev.filter((_, i) => i !== index));
   };
 
   return (
-    <GoogleOAuthProvider
-      clientId={
-        import.meta.env
-          .VITE_GOOGLE_CLIENT_ID || ""
-      }
-    >
-      <BrowserRouter>
+    <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID || ""}>
+      {loading && <Loader />}
 
-        {/* LOADER */}
-        {loading && <Loader />}
+      <div className="min-h-screen bg-black">
+        {!isAdminPage && (
+          <Navbar wishlistItems={wishlistItems} cartItems={cartItems} />
+        )}
 
-        <div className="min-h-screen bg-black">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
 
-          {/* NAVBAR */}
-          <Navbar
-            wishlistItems={
-              wishlistItems
-            }
-            cartItems={cartItems}
+          <Route path="/men" element={<Men addToWishlist={addToWishlist} />} />
+          <Route
+            path="/women"
+            element={<Women addToWishlist={addToWishlist} />}
+          />
+          <Route
+            path="/kids"
+            element={<Kids addToWishlist={addToWishlist} />}
           />
 
-          {/* ROUTES */}
-          <Routes>
+          <Route
+            path="/product"
+            element={
+              <ProductDetails
+                addToWishlist={addToWishlist}
+                addToCart={addToCart}
+              />
+            }
+          />
 
-            {/* HOME */}
-            <Route
-              path="/"
-              element={<HomePage />}
-            />
+          <Route
+            path="/wishlist"
+            element={
+              <Wishlist
+                wishlistItems={wishlistItems}
+                removeFromWishlist={removeFromWishlist}
+              />
+            }
+          />
 
-            {/* PRODUCTS */}
-            <Route
-              path="/men"
-              element={
-                <Men
-                  addToWishlist={
-                    addToWishlist
-                  }
-                />
-              }
-            />
+          <Route
+            path="/cart"
+            element={
+              <Cart cartItems={cartItems} removeFromCart={removeFromCart} />
+            }
+          />
 
-            <Route
-              path="/women"
-              element={
-                <Women
-                  addToWishlist={
-                    addToWishlist
-                  }
-                />
-              }
-            />
+          <Route path="/checkout" element={<Checkout />} />
 
-            <Route
-              path="/kids"
-              element={
-                <Kids
-                  addToWishlist={
-                    addToWishlist
-                  }
-                />
-              }
-            />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/verify" element={<VerifyEmail />} />
+          <Route path="/set-password" element={<SetPassword />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password/:token" element={<ResetPassword />} />
 
-            {/* PRODUCT DETAILS */}
-            <Route
-              path="/product"
-              element={
-                <ProductDetails
-                  addToWishlist={
-                    addToWishlist
-                  }
-                  addToCart={
-                    addToCart
-                  }
-                />
-              }
-            />
+          <Route path="/admin/login" element={<AdminLogin />} />
 
-            {/* WISHLIST */}
-            <Route
-              path="/wishlist"
-              element={
-                <Wishlist
-                  wishlistItems={
-                    wishlistItems
-                  }
-                  removeFromWishlist={
-                    removeFromWishlist
-                  }
-                />
-              }
-            />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedAdmin>
+                <Dashboard />
+              </ProtectedAdmin>
+            }
+          />
 
-            {/* CART */}
-            <Route
-              path="/cart"
-              element={
-                <Cart
-                  cartItems={cartItems}
-                  removeFromCart={
-                    removeFromCart
-                  }
-                />
-              }
-            />
-
-            {/* AUTH */}
-            <Route
-              path="/login"
-              element={<Login />}
-            />
-
-            <Route
-              path="/register"
-              element={<Register />}
-            />
-
-            <Route
-              path="/verify"
-              element={<VerifyEmail />}
-            />
-
-            <Route
-              path="/set-password"
-              element={<SetPassword />}
-            />
-
-            <Route
-              path="/forgot-password"
-              element={<ForgotPassword />}
-            />
-            <Route
-              path="/reset-password/:token"
-              element={<ResetPassword />}
-            />
-
-            {/* RESET PASSWORD */}
-        
-
-          </Routes>
-
-        </div>
-
-      </BrowserRouter>
+          <Route path="/admin/dashboard" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
+        </Routes>
+      </div>
     </GoogleOAuthProvider>
   );
 }

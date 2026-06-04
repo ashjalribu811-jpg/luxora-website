@@ -1,4 +1,4 @@
-import fireflyVideo from "../assets/firefly.mp4";
+import fireflyVideo from "../assets/Video Project.mp4";
 
 const Hero = () => {
   return (

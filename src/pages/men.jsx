@@ -1,28 +1,26 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Heart } from "lucide-react";
+import { Heart, ArrowRight } from "lucide-react";
+
 import { menProducts } from "../data/products";
-
-import men1 from "../assets/men watches/men1.jpg";
-import men2 from "../assets/men watches/men2.jpg";
-import men3 from "../assets/men watches/men3.jpg";
-import men4 from "../assets/men watches/men4.jpg";
-import men5 from "../assets/men watches/men5.jpg";
-
+import Footer from "../components/Footer";
+import menHero from "../assets/men watches/men-hero-removebg-preview.png";
 
 const products = menProducts;
 
 export default function Men({ addToWishlist }) {
-
   const navigate = useNavigate();
-  const [showWishlistAdded, setShowWishlistAdded] = useState(false);
+
+  const [showWishlistAdded, setShowWishlistAdded] =
+    useState(false);
 
   useEffect(() => {
     if (!showWishlistAdded) return;
-    const timer = setTimeout(
-      () => setShowWishlistAdded(false),
-      1800
-    );
+
+    const timer = setTimeout(() => {
+      setShowWishlistAdded(false);
+    }, 1800);
+
     return () => clearTimeout(timer);
   }, [showWishlistAdded]);
 
@@ -38,109 +36,166 @@ export default function Men({ addToWishlist }) {
   };
 
   return (
+    <div className="bg-black min-h-screen text-white">
 
-    <div className="pt-40 px-6 lg:px-16 pb-20 bg-black min-h-screen">
+   {/* HERO SECTION */}
+<section
+  className="relative h-[100vh] w-full bg-[#f2f4f2] bg-contain bg-center md:bg-right bg-no-repeat flex items-center overflow-hidden"
+  style={{
+    backgroundImage: `url(${menHero})`,
+  }}
+>
 
-      {/* TITLE */}
-      <div className="mb-14">
+  {/* HERO CONTENT */}
+  <div className="relative z-10 px-6 lg:px-16 max-w-2xl">
 
-        <p className="text-[#D4AF37] uppercase tracking-[0.4em] text-xs mb-3">
-          Luxora Collection
-        </p>
+    <p className="text-[#D4AF37] uppercase tracking-[0.5em] text-xs mb-5 font-semibold">
+      Luxora Collection
+    </p>
 
-        <h1 className="text-white text-5xl lg:text-6xl font-serif">
-          Men Collection
-        </h1>
+    <h1 className="text-5xl md:text-7xl font-serif leading-tight mb-6 text-black">
+      Men Collection
+    </h1>
+
+    <p className="text-black/70 text-lg max-w-xl leading-relaxed mb-10 font-medium">
+      Discover timeless luxury watches crafted for modern gentlemen
+      with elegance, precision, and refined sophistication.
+    </p>
+
+  </div>
+    <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-60 z-20">
+
+        <div className="w-px h-12 bg-black/60 animate-pulse" />
+
+        <span className="text-[9px] uppercase tracking-[0.45em] text-black/60">
+          Scroll
+        </span>
 
       </div>
 
-      {/* PRODUCTS */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+</section>
+      {/* PRODUCTS SECTION */}
+      <section className="px-6 lg:px-16 py-24">
 
-        {products.map((product) => (
+        {/* SECTION TITLE */}
+        <div className="mb-16 text-center">
 
-          <div
-            key={product.id}
-            className="relative group bg-white/5 border border-white/10 rounded-[2rem] overflow-hidden backdrop-blur-xl hover:border-[#D4AF37]/40 transition-all duration-500"
-          >
-            <button
-              type="button"
-              onClick={() => handleAddToWishlist(product)}
-              className="absolute left-5 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-black/60 text-white transition-all duration-300 hover:bg-[#D4AF37] hover:text-black"
+          <p className="text-[#D4AF37] uppercase tracking-[0.4em] text-xs mb-4">
+            Premium Watches
+          </p>
+
+          <h2 className="text-4xl lg:text-5xl font-serif text-white mb-4">
+            Curated Luxury Timepieces
+          </h2>
+
+          <p className="text-white/50 max-w-2xl mx-auto">
+            Explore our handpicked luxury collection designed
+            for modern gentlemen with timeless taste.
+          </p>
+
+        </div>
+
+        {/* PRODUCTS GRID */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          {products.map((product) => (
+
+            <div
+              key={product.id}
+              className="relative group bg-white/5 border border-white/10 rounded-[2rem] overflow-hidden backdrop-blur-xl hover:border-[#D4AF37]/40 transition-all duration-500"
             >
-              <Heart size={18} />
-            </button>
 
-            {/* IMAGE */}
-            <div className="overflow-hidden">
+              {/* WISHLIST BUTTON */}
+              <button
+                type="button"
+                onClick={() =>
+                  handleAddToWishlist(product)
+                }
+                className="absolute left-5 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-black/60 text-white transition-all duration-300 hover:bg-[#D4AF37] hover:text-black"
+              >
+                <Heart size={18} />
+              </button>
 
-              <img
-                src={product.image}
-                alt={product.name}
-                className="w-full h-[380px] object-cover group-hover:scale-105 transition-all duration-700"
-              />
+              {/* IMAGE */}
+              <div className="overflow-hidden">
 
-            </div>
-
-            {/* CONTENT */}
-            <div className="p-6">
-
-              <h2 className="text-white text-2xl font-serif mb-2">
-                {product.name}
-              </h2>
-
-              <p className="text-white/50 text-sm leading-relaxed mb-5">
-                {product.description}
-              </p>
-
-              <div className="flex items-center justify-between mb-6">
-
-                <p className="text-[#D4AF37] text-xl font-medium">
-                  {product.price}
-                </p>
-
-                <span className="text-white/30 text-xs uppercase tracking-[0.2em]">
-                  Luxury
-                </span>
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="w-full h-[420px] object-cover group-hover:scale-105 transition-all duration-700"
+                />
 
               </div>
 
-              {/* BUTTON */}
-              <button
-                onClick={() =>
-                  handleAddToCart(product)
-                }
-                className="w-full h-12 rounded-full bg-[#ded8d7] text-black text-[11px] uppercase tracking-[0.25em] font-semibold hover:bg-white transition-all duration-300"
-              >
-                Add To Cart
-              </button>
+              {/* CONTENT */}
+              <div className="p-6">
+
+                <h2 className="text-white text-2xl font-serif mb-2">
+                  {product.name}
+                </h2>
+
+                <p className="text-white/50 text-sm leading-relaxed mb-5">
+                  {product.description}
+                </p>
+
+                <div className="flex items-center justify-between mb-6">
+
+                  <p className="text-[#D4AF37] text-xl font-medium">
+                    {product.price}
+                  </p>
+
+                  <span className="text-white/30 text-xs uppercase tracking-[0.2em]">
+                    Luxury
+                  </span>
+
+                </div>
+
+                {/* BUTTON */}
+                <button
+                  onClick={() =>
+                    handleAddToCart(product)
+                  }
+                  className="w-full h-12 rounded-full bg-[#D4AF37] text-black text-[11px] uppercase tracking-[0.25em] font-semibold hover:bg-white transition-all duration-300"
+                >
+                  View product
+                </button>
+
+              </div>
 
             </div>
 
-          </div>
+          ))}
 
-        ))}
+        </div>
 
-      </div>
+      </section>
 
+      {/* WISHLIST POPUP */}
       {showWishlistAdded && (
+
         <div className="fixed inset-0 z-[50] flex items-center justify-center bg-black/70 px-6 py-10">
+
           <div className="w-full max-w-sm rounded-[2rem] border border-[#D4AF37]/40 bg-black/90 p-6 text-white shadow-[0_35px_120px_rgba(0,0,0,0.55)] backdrop-blur-md">
+
             <div className="flex items-center justify-center mb-4 rounded-full bg-[#D4AF37]/10 p-3 text-[#D4AF37]">
               <Heart size={20} />
             </div>
+
             <p className="text-center text-base uppercase tracking-[0.35em] text-[#D4AF37] font-semibold mb-2">
-              Wishlist added
+              Wishlist Added
             </p>
+
             <p className="text-center text-sm text-white/70">
-              Saved to wishlist. You can open it from the navbar heart.
+              Saved to wishlist. Open it from the navbar heart icon.
             </p>
+
           </div>
+
         </div>
+
       )}
 
+      <Footer />
     </div>
-
   );
-
 }
